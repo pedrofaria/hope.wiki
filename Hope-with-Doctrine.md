@@ -137,6 +137,7 @@ class Project
 
     // Getters and Setters...
 }
+```
 
 ## Use at your controller
 
