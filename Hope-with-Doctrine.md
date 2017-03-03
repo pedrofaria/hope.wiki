@@ -96,11 +96,21 @@ Create file `cli-config.php`
 ```php
 <?php
 
-require_once __DIR__ . "/config/bootstrap.php";
+require __DIR__ . '/vendor/autoload.php';
+
+$app = new Hope\Application();
+
+$app->addExternalProviders([
+    App\Providers\DoctrineProvider::class,
+]);
+
+$app->bootstrap();
 
 $entityManager = $app->get('Doctrine\ORM\EntityManager');
 return \Doctrine\ORM\Tools\Console\ConsoleRunner::createHelperSet($entityManager);
 ```
+
+Now you can use the doctrine console `vendor/bin/doctrine` to support you development.
 
 ## Create your Entities
 
@@ -130,3 +140,40 @@ class Project
 
 ## Use at your controller
 
+`app\Controller\ProjectsController.php`
+```php
+<?php
+namespace App\Controller;
+
+use Hope\Http\Controller;
+use Hope\Http\Response;
+use Doctrine\ORM\EntityManager;
+
+class ProjectsController extends Controller
+{
+    protected $em;
+
+    public function __construct(EntityManager $em)
+    {
+        $this->em = $em;
+    }
+
+    public function projects()
+    {
+        $projectRepository = $this->em->getRepository('App\Project');
+        $projects = $projectRepository->findAll();
+
+        $data = [];
+        foreach ($projects as $project) {
+            $data[] = [
+                'code' => $project->getCode(),
+                'issues' => $project->getIssues()
+            ];
+        }
+
+        return $data;
+    }
+}
+```
+
+And that's it...
