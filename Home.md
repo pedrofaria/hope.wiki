@@ -2,7 +2,7 @@ Welcome to the Hope wiki!
 
 # APIs
 
-- Router
+- [Router](https://github.com/pedrofaria/hope/wiki/Routes)
 - Request
 - Response
 - Controller
