@@ -1,6 +1,32 @@
 # Routes
 
-All routes are defined with the method `setRoute`. You can pass a closure (above) or a file name with the route definition.
+## Setup
+
+All routes are defined with the method `setRoute`. You can pass a closure (above).
+
+```php
+$app->setRoute(function(Hope\Router\RouteCollector $route) {
+    $route->add('GET', '/ping', function() {
+        return ['data' => 'pong'];
+    });
+});
+```
+
+Or a file name with the route definition.
+
+```php
+$app->setRoute(__DIR__ . '/../app/routes.php');
+```
+And at `app/routes.php` file.
+
+```php
+<?php
+
+$route->add('GET', '/ping', function() {
+    return ['data' => 'pong'];
+});
+```
+## Mapping
 
 Map all your routes to your actions.
 
