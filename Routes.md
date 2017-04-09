@@ -1,0 +1,57 @@
+# Routes
+
+All routes are defined with the method `setRoute`. You can pass a closure (above) or a file name with the route definition.
+
+Map all your routes to your actions.
+
+```php
+$route->add(METHOD, URI, ACTION);
+```
+
+If you want to map more than one method to the same action, use:
+
+```php
+$route->add([METHOD1, METHOD2], URI, ACTION);
+```
+
+You can define parameters on URI using braces. Example:
+
+	/recipes/{id}
+
+Now the parameter id will be passed to your controller action. You can also specify an regular expression to your parameter to have a better controls of your URIs, example:
+
+    /recipes/{id:\d+}
+
+Your actions should be defined as string, array or closures. example:
+
+```php
+$route->add('GET', '/recipes', 'App\Controller\RecipesController::index');
+$route->add('GET', '/recipes', ['App\Controller\RecipesController', 'index']);
+$route->add('GET', '/ping', function () {
+	return 'pong';
+};
+```
+
+Additionally, you can specify routes inside of a group. All routes defined inside a group will have a common prefix.
+
+For example, defining your routes as:
+
+```php
+$route->addGroup('/admin', function (Hope\Router\RouteCollector $route) {
+    $route->add('GET', '/do-something', 'handler');
+    $route->add('GET', '/do-another-thing', 'handler');
+    $route->add('GET', '/do-something-else', 'handler');
+});
+```
+
+Will have the same result as:
+
+```php
+$route->add('GET', '/admin/do-something', 'handler');
+$route->add('GET', '/admin/do-another-thing', 'handler');
+$route->add('GET', '/admin/do-something-else', 'handler');
+```
+
+Nested groups are also supported, in which case the prefixes of all the nested groups are combined.
+
+For more informations, access https://github.com/pedrofaria/router
