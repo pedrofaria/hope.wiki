@@ -2,7 +2,7 @@ Welcome to the Hope wiki!
 
 # APIs
 
-- [Router](https://github.com/pedrofaria/hope/wiki/Routes)
+- [Router](https://github.com/pedrofaria/hope/wiki/Router)
 - [Provider](https://github.com/pedrofaria/hope/wiki/Provider)
 - Middleware
 - Request
