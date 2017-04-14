@@ -34,10 +34,6 @@ class LoggerMiddleware implements MiddlewareInterface
 }
 ```
 
-And that's it!
-
-Now on every request to `/ping` URI, the `LoggerMiddleware` will be executed and write a info log.
-
 However, this middleware would perform its task after the request is handled by the application:
 
 ```php
@@ -73,3 +69,7 @@ $app->setRoute(function(Hope\Router\RouteColletor $route) {
 Use the `addMiddleware` method to register all your middlewares.
 
 CAUTION: This method must stay before bootstrap().
+
+And that's it!
+
+Now on every request to `/ping` URI, the `LoggerMiddleware` will be executed and write a info log.
