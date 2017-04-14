@@ -4,12 +4,12 @@ Welcome to the Hope wiki!
 
 - [Router](https://github.com/pedrofaria/hope/wiki/Router)
 - [Provider](https://github.com/pedrofaria/hope/wiki/Provider)
-- Middleware
+- [Middleware](https://github.com/pedrofaria/hope/wiki/Middleware)
 - Request
 - Response
 - Controller
 
 # Tips
 
-- Token Authentication with Middleware
+- Logging requests info with Middleware
 - [Hope with Doctrine](https://github.com/pedrofaria/hope/wiki/Hope-with-Doctrine)
