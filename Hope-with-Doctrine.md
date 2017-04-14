@@ -1,5 +1,3 @@
-# Hope with Doctrine
-
 ## Add Doctrine to your composer.json
 
 ```json
