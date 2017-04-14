@@ -5,13 +5,13 @@ Middleware is a mechanism to execute some code before or after request handler d
 ## Setup
 
 ```php
-$app->setRoute(function(Hope\Router\RouteColletor $route) {
-    $route->get('/ping', function() { return ['pong' => true]; }, ['logger']);
-});
-
 $app->addMiddleware([
     'logger' => App\Middlewares\LoggerMiddleware::class
 ]);
+
+$app->setRoute(function(Hope\Router\RouteColletor $route) {
+    $route->get('/ping', function() { return ['pong' => true]; }, ['logger']);
+});
 ```
 
 Use the `addMiddleware` method to register all your middlewares.
