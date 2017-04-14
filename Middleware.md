@@ -2,22 +2,6 @@
 
 Middleware is a mechanism to execute some code before or after request handler defined in your router.
 
-## Setup
-
-```php
-$app->addMiddleware([
-    'logger' => App\Middlewares\LoggerMiddleware::class
-]);
-
-$app->setRoute(function(Hope\Router\RouteColletor $route) {
-    $route->get('/ping', function() { return ['pong' => true]; }, ['logger']);
-});
-```
-
-Use the `addMiddleware` method to register all your middlewares.
-
-CAUTION: This method must stay before bootstrap().
-
 ## Defining Middleware
 
 With our LoggerMiddleware registered, now we have to write our middleware. Create a file `app\Middlewares\LoggerMiddleware.php`.
@@ -73,3 +57,19 @@ class MyMiddleware implements MiddlewareInterface
     }
 }
 ```
+
+## Registering
+
+```php
+$app->addMiddleware([
+    'logger' => App\Middlewares\LoggerMiddleware::class
+]);
+
+$app->setRoute(function(Hope\Router\RouteColletor $route) {
+    $route->get('/ping', function() { return ['pong' => true]; }, ['logger']);
+});
+```
+
+Use the `addMiddleware` method to register all your middlewares.
+
+CAUTION: This method must stay before bootstrap().
